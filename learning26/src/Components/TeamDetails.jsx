@@ -1,3 +1,8 @@
+/**
+ * TeamDetails Component
+ * - Reads the dynamic `:id` route parameter using `useParams()` from `react-router-dom`.
+ * - Finds the matching IPL team with `.find()`, conditionally formats trophy count, and maps over `players`.
+ */
 import React from "react";
 import { useParams } from "react-router-dom";
 
@@ -233,23 +238,46 @@ const foundTeam = iplTeams.find((team)=>team.id ==id )
 console.log("foundTeam",foundTeam)
 
     return (
-        <div>
-            <h1>TeamDetail {id}</h1>
-            <div>
-                <h1>TeamName :{foundTeam.name}</h1>
-                <h2>ShortName :{foundTeam.shortName}</h2>
-                <h3>Captain: {foundTeam.captain}</h3>
-                <h3>Coach : {foundTeam.coach}</h3>
-                <h3>
-                  Trophies:{" "}
-                  {foundTeam.trophyWins === 0 ? "No Trophies" : foundTeam.trophyWins}
-                </h3>
-                <h3>Players:</h3>
-                <ul>
-                  {foundTeam.players.map((player, index) => (
-                    <li key={index}>{player}</li>
-                  ))}
-                </ul>
+        <div className="container my-4" style={{ maxWidth: "750px" }}>
+            <div className="card shadow border-0 overflow-hidden">
+                <div
+                    className="card-header text-white d-flex align-items-center gap-3 py-3"
+                    style={{ backgroundColor: foundTeam.primaryColor }}
+                >
+                    <img
+                        src={foundTeam.thumbnail}
+                        alt={foundTeam.shortName}
+                        style={{ height: "60px", width: "60px", objectFit: "contain", backgroundColor: "#fff", borderRadius: "50%", padding: "4px" }}
+                    />
+                    <div>
+                        <h2 className="mb-0 fw-bold">{foundTeam.name} ({foundTeam.shortName})</h2>
+                        <small>TeamDetail #{id}</small>
+                    </div>
+                </div>
+                <div className="card-body p-4">
+                    <div className="row mb-3">
+                        <div className="col-md-6">
+                            <p className="mb-2"><strong>Captain:</strong> {foundTeam.captain}</p>
+                            <p className="mb-2"><strong>Coach:</strong> {foundTeam.coach}</p>
+                        </div>
+                        <div className="col-md-6">
+                            <p className="mb-2">
+                                <strong>Trophies:</strong>{" "}
+                                <span className="badge bg-warning text-dark">
+                                    {foundTeam.trophyWins === 0 ? "No Trophies" : foundTeam.trophyWins}
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    <h5 className="fw-bold mb-3">Players</h5>
+                    <ul className="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                        {foundTeam.players.map((player, index) => (
+                            <li key={index} className="badge bg-secondary fs-6 fw-normal px-3 py-2">
+                                {player}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
         </div>
     )

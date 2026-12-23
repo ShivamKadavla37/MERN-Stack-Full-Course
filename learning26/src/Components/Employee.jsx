@@ -1,3 +1,7 @@
+/**
+ * Employee Component (Parent)
+ * - Holds `company` state with `useState` and passes data, functions, and state setters down to `<EmployeeList />` via props.
+ */
 import { useState } from "react"
 import { EmployeeList } from "./EmployeeList"
 
@@ -12,8 +16,8 @@ export const Employee = () => {
         alert("test called in employee component...")
     }
 
-    return <div style={{ textAlign:"center" }}>
-        <h1>Employees</h1>
+    return <div className="container my-4 text-center">
+        <h1 className="mb-4 fw-bold">Employees</h1>
         <EmployeeList
             title={title}
             y={year}

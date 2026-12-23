@@ -1,3 +1,7 @@
+/**
+ * MapDemo2 Component
+ * - Demonstrates iterating over an array of objects with `.map()` and using a unique `key` prop.
+ */
 import React from 'react'
 
 export const MapDemo2 = () => {

@@ -4,6 +4,12 @@
 // import heroImg from './assets/hero.png'
 //import "./App.css";
 
+/**
+ * App Component (Root)
+ * - Sets up client-side routing using `react-router-dom` (<Routes> and <Route>).
+ * - Renders the persistent <Navbar /> across all pages.
+ * - Includes dynamic routes (e.g., `/watch/:name`, `/teamdetail/:id`) and a wildcard `/*` 404 fallback.
+ */
 import { Route, Routes } from "react-router-dom";
 import { Content } from "./Components/Content";
 import { Footer } from "./Components/Footer";
@@ -23,6 +29,8 @@ import { Teams } from "./Components/Teams";
 import { UsestateDemo1 } from "./Components/UsestateDemo1";
 import { UsestateDemo2 } from "./Components/UsestateDemo2";
 import { Employee } from "./Components/Employee";
+import { Table1 } from "./Components/Table1";
+import { Table2 } from "./Components/Table2";
 
 function App() {
 
@@ -40,6 +48,8 @@ function App() {
         <Route path="/usestatedemo1" element={<UsestateDemo1 />}></Route>
         <Route path="/usestatedemo2" element={<UsestateDemo2 />}></Route>
         <Route path="/employees" element={<Employee />}></Route>
+        <Route path="/table1" element={<Table1 />}></Route>
+        <Route path="/table2" element={<Table2 />}></Route>
         <Route path="/*" element={<Error404/>}></Route>
       </Routes>
       {/* <Header></Header>

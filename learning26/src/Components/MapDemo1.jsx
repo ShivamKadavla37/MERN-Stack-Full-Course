@@ -1,3 +1,7 @@
+/**
+ * MapDemo1 Component
+ * - Demonstrates rendering a simple array of strings using `.map()` in JSX.
+ */
 import React from 'react'
 
 export const MapDemo1 = () => {

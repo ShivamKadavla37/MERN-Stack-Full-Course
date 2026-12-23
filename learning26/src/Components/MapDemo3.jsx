@@ -1,3 +1,7 @@
+/**
+ * MapDemo3 Component
+ * - Demonstrates rendering an array of objects inside a Bootstrap dark table (`table table-dark`).
+ */
 import React from 'react'
 
 export const MapDemo3 = () => {

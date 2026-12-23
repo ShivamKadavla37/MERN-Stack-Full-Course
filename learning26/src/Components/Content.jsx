@@ -1,3 +1,7 @@
+/**
+ * Content Component
+ * - Demonstrates JSX basics: rendering variables, objects, and ternary conditional expressions.
+ */
 import React from 'react'
 
 export const Content = () => {

@@ -1,3 +1,8 @@
+/**
+ * Teams Component
+ * - Displays a list of IPL teams in a Bootstrap table using `.map()`.
+ * - Links each team logo to its dynamic detail route (`/teamdetail/:id`).
+ */
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -66,10 +71,10 @@ export const Teams = () => {
     ];
 
     return (
-
-        <div style={{ textAlign: "center" }}>
-            <table className="table">
-                <thead>
+        <div className="container my-4 text-center">
+            <h2 className="mb-4 fw-bold">IPL Teams</h2>
+            <table className="table table-hover table-bordered align-middle shadow-sm">
+                <thead className="table-dark">
                     <tr>
                         <th>ID</th>
                         <th>Name</th>

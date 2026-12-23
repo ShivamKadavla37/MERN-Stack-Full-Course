@@ -1,11 +1,16 @@
+/**
+ * Navbar Component
+ * - Bootstrap 5 dark responsive navigation bar.
+ * - Uses `Link` from `react-router-dom` for client-side navigation without page reloads.
+ */
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export const Navbar = () => {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm px-3">
       <div className="container-fluid">
-        <Link className="navbar-brand" to="/">
+        <Link className="navbar-brand fw-bold" to="/">
           Navbar
         </Link>
         <button
@@ -20,32 +25,42 @@ export const Navbar = () => {
           <span className="navbar-toggler-icon"></span>
         </button>
         <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav">
+          <ul className="navbar-nav gap-2">
             <li className="nav-item">
-              <Link className="nav-link" to="/home">
+              <NavLink className="nav-link" to="/home">
                 Home
-              </Link>
+              </NavLink>
             </li>
             <li className="nav-item">
-              <Link className="nav-link" to="/movies">
+              <NavLink className="nav-link" to="/movies">
                 Movies
-              </Link>
+              </NavLink>
             </li>
             <li className="nav-item">
-              <Link className="nav-link" to="/show">
+              <NavLink className="nav-link" to="/show">
                 Show
-              </Link>
+              </NavLink>
             </li>
-            <li class="nav-item">
-            <Link class="nav-link" to="/teams">
-              Teams
-            </Link>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/teams">
+                Teams
+              </NavLink>
             </li>
-            <li class="nav-item">
-            <Link class="nav-link" to="/employees">
-              Employees
-            </Link>
-          </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/employees">
+                Employees
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/table1">
+                Table1
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/table2">
+                Table2
+              </NavLink>
+            </li>
           </ul>
         </div>
       </div>
